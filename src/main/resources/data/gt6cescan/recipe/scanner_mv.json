@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FC ",
+    "MPM",
+    "MDM"
+  ],
+  "key": {
+    "F": { "item": "gt6ce:compact_sensor_mv" },
+    "C": { "tag": "gt6ce:circuits_tier_2_plus" },
+    "M": { "item": "gt6ce:plate_steelgalvanized" },
+    "P": { "tag": "gt6ce:technology/any_plastic_foil" },
+    "D": { "tag": "gt6ce:technology/usb_sticks_tier_2_plus" }
+  },
+  "result": {
+    "id": "gt6cescan:scanner_mv",
+    "count": 1
+  }
+}

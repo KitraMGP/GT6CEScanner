@@ -1,0 +1,83 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.142'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+repositories {
+    mavenCentral()
+}
+
+def gt6ceLibsDir = layout.projectDirectory.dir('../GregTech6/minecraft/versions/1.21.1-neoforge/build/libs')
+def gt6ceJar = gt6ceLibsDir.asFile.listFiles()?.findAll {
+    it.name.startsWith('gt6ce-neoforge-1.21.1-') && it.name.endsWith('.jar')
+            && !it.name.contains('sources') && !it.name.contains('javadoc')
+}?.max { it.lastModified() }
+if (gt6ceJar == null) {
+    throw new GradleException("GT6CE NeoForge jar not found in ${gt6ceLibsDir}. Build it in ../GregTech6 first.")
+}
+
+dependencies {
+    compileOnly files(gt6ceJar)
+    runtimeOnly files(gt6ceJar)
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        client {
+            client()
+            programArgument '--username=Dev'
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+processResources {
+    def replace = [
+            mod_id: mod_id,
+            mod_name: mod_name,
+            mod_license: mod_license,
+            mod_version: mod_version,
+            mod_authors: mod_authors,
+            mod_credits: mod_credits,
+            mod_display_url: mod_display_url,
+            mod_description: mod_description,
+            minecraft_version_range: minecraft_version_range,
+            neoforge_version_range: neoforge_version_range,
+            loader_version_range: loader_version_range,
+            gt6ce_version_range: gt6ce_version_range
+    ]
+    inputs.properties(replace)
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand(replace)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
