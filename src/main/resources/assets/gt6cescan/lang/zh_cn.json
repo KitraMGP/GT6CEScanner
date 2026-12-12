@@ -12,7 +12,6 @@
   "gt6cescan.mode.none": "无",
   "gt6cescan.mode.large": "普通矿石",
   "gt6cescan.mode.small": "小型矿石",
-  "gt6cescan.mode.dense": "矿层矿石",
   "gt6cescan.mode.bedrock": "基岩矿石",
   "gt6cescan.mode.fluid_bedrock": "基岩流体",
   "gt6cescan.mode.rock": "地表岩石",

@@ -12,7 +12,6 @@
   "gt6cescan.mode.none": "None",
   "gt6cescan.mode.large": "Normal Ore",
   "gt6cescan.mode.small": "Small Ore",
-  "gt6cescan.mode.dense": "Layer Ore",
   "gt6cescan.mode.bedrock": "Bedrock Ore",
   "gt6cescan.mode.fluid_bedrock": "Bedrock Fluid",
   "gt6cescan.mode.rock": "Surface Rock",

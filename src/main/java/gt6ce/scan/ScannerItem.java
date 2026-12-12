@@ -26,6 +26,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class ScannerItem extends Item implements IItemEnergy {
     private static final String ENERGY = "Energy";
     private static final String MODE = "mode";
+    private static final String MODE_REV = "mode_rev";
+    private static final int MODE_REV_CURRENT = 2;
 
     public static final DeferredItem<ScannerItem> MV = register("scanner_mv", 2);
     public static final DeferredItem<ScannerItem> HV = register("scanner_hv", 3);
@@ -68,6 +70,10 @@ public final class ScannerItem extends Item implements IItemEnergy {
         CompoundTag tag = data(stack);
         if (!tag.contains(MODE)) return ScanMode.LARGE;
         int ordinal = tag.getInt(MODE);
+        if (tag.getInt(MODE_REV) < 2) {
+            if (ordinal == 3) ordinal = ScanMode.LARGE.ordinal();
+            else if (ordinal > 3) ordinal--;
+        }
         ScanMode[] values = ScanMode.values();
         return ordinal < 0 || ordinal >= values.length ? ScanMode.LARGE : values[ordinal];
     }
@@ -106,7 +112,10 @@ public final class ScannerItem extends Item implements IItemEnergy {
 
     private void cycle(Player player, ItemStack stack) {
         ScanMode next = mode(stack).next();
-        update(stack, tag -> tag.putInt(MODE, next.ordinal()));
+        update(stack, tag -> {
+            tag.putInt(MODE, next.ordinal());
+            tag.putInt(MODE_REV, MODE_REV_CURRENT);
+        });
         player.sendSystemMessage(Component.translatable("gt6cescan.mode_changed", next.label())
                 .withStyle(ChatFormatting.GOLD));
     }

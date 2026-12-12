@@ -7,7 +7,6 @@ public enum ScanMode {
     NONE,
     LARGE,
     SMALL,
-    DENSE,
     BEDROCK,
     FLUID_BEDROCK,
     ROCK,

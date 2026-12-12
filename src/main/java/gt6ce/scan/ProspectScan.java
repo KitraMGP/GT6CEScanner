@@ -1,12 +1,8 @@
 package gt6ce.scan;
 
 import gregtech.api.material.GTMaterial;
-import gregtech.content.block.BlackSandBlock;
-import gregtech.content.block.CrystalOreBlock;
+import gregtech.content.block.DenseOreBlock;
 import gregtech.content.block.OreBlock;
-import gregtech.content.block.RockOreBlock;
-import gregtech.content.block.VanillaOreBlock;
-import gregtech.content.block.misc.DiggableBlock;
 import gregtech.content.blockentity.FluidSpringBlockEntity;
 import gregtech.content.blockentity.RockBlockEntity;
 import gregtech.engine.material.GTMaterialRegistry;
@@ -130,29 +126,22 @@ public final class ProspectScan {
     private static Sample blockSample(BlockState state, ScanMode mode) {
         return switch (mode) {
             case LARGE, SMALL, BEDROCK -> ore(state, mode);
-            case DENSE -> dense(state);
             case FLUID -> fluid(state.getFluidState());
             default -> null;
         };
     }
 
     private static Sample ore(BlockState state, ScanMode mode) {
-        if (!(state.getBlock() instanceof OreBlock ore)) return null;
-        boolean bedrock = OreBlock.isBedrockOre(state);
-        if (mode == ScanMode.BEDROCK) return bedrock ? material(ore.material()) : null;
-        if (bedrock) return null;
-        boolean small = ore.isSmall();
-        if (mode == ScanMode.SMALL) return small ? material(ore.material()) : null;
-        return small ? null : material(ore.material());
-    }
-
-    private static Sample dense(BlockState state) {
         var block = state.getBlock();
-        if (block instanceof RockOreBlock rock) return material(rock.material());
-        if (block instanceof CrystalOreBlock crystal) return material(crystal.material());
-        if (block instanceof VanillaOreBlock vanilla) return material(vanilla.material());
-        if (block instanceof DiggableBlock diggable) return material(diggable.variant().material());
-        if (block instanceof BlackSandBlock sand) return material(sand.material());
+        if (block instanceof OreBlock ore) {
+            boolean bedrock = OreBlock.isBedrockOre(state);
+            if (mode == ScanMode.BEDROCK) return bedrock ? material(ore.material()) : null;
+            if (bedrock) return null;
+            boolean small = ore.isSmall();
+            if (mode == ScanMode.SMALL) return small ? material(ore.material()) : null;
+            return small ? null : material(ore.material());
+        }
+        if (mode == ScanMode.LARGE && block instanceof DenseOreBlock dense) return material(dense.material());
         return null;
     }
 
